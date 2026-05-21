@@ -15,13 +15,21 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, href: string) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: "smooth" });
+  const scrollToSection = (href: string, closeMobile = false) => {
+    const doScroll = () => {
+      const element = document.querySelector(href);
+      if (element) {
+        const top = element.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    };
+
+    if (closeMobile) {
+      setMobileMenuOpen(false);
+      // Wait for the drawer close animation (300ms) before scrolling
+      setTimeout(doScroll, 320);
+    } else {
+      doScroll();
     }
   };
 
@@ -44,41 +52,50 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
-        <a
-          href="#home"
-          onClick={(e) => scrollToSection(e, "#home")}
+        <button
+          onClick={() => scrollToSection("#home")}
           className="flex items-center gap-2 group"
           data-testid="link-logo"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F172A] text-[#D4AF7F] font-bold text-xl transition-transform group-hover:scale-105" style={{ fontFamily: "'Manrope', sans-serif" }}>
+          <div
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F172A] text-[#D4AF7F] font-bold text-xl transition-transform group-hover:scale-105"
+            style={{ fontFamily: "'Manrope', sans-serif" }}
+          >
             DH
           </div>
-          <span className={`font-bold text-lg hidden sm:block ${isScrolled ? "text-[#0F172A]" : "text-white md:text-[#0F172A]"}`} style={{ fontFamily: "'Manrope', sans-serif" }}>
+          <span
+            className={`font-bold text-lg hidden sm:block ${
+              isScrolled ? "text-[#0F172A]" : "text-white md:text-[#0F172A]"
+            }`}
+            style={{ fontFamily: "'Manrope', sans-serif" }}
+          >
             Dr. Karim Alaa Dental Hub
           </span>
-        </a>
+        </button>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-6">
           <ul className="flex items-center gap-5">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
+                <button
+                  onClick={() => scrollToSection(link.href)}
                   className={`text-sm font-medium transition-colors hover:text-[#D4AF7F] ${
                     isScrolled ? "text-gray-600" : "text-gray-300 md:text-gray-600"
                   }`}
                   data-testid={`link-nav-${link.href.replace("#", "")}`}
                 >
                   {link.name}
-                </a>
+                </button>
               </li>
             ))}
           </ul>
 
           {/* Language toggle */}
-          <div className="flex items-center rounded-full border border-[#E2E8F0] bg-white/80 p-0.5 gap-0.5" data-testid="toggle-language">
+          <div
+            className="flex items-center rounded-full border border-[#E2E8F0] bg-white/80 p-0.5 gap-0.5"
+            data-testid="toggle-language"
+          >
             <button
               onClick={() => setLang("en")}
               className={`px-3 py-1 rounded-full text-xs font-bold transition-all duration-200 ${
@@ -105,7 +122,7 @@ export function Navbar() {
 
           <Button
             className="bg-[#D4AF7F] text-[#0F172A] hover:bg-[#c29b6b] rounded-full px-6 font-bold"
-            onClick={(e) => scrollToSection(e as any, "#appointment")}
+            onClick={() => scrollToSection("#appointment")}
             data-testid="button-nav-appointment"
           >
             {t.nav.book}
@@ -115,7 +132,10 @@ export function Navbar() {
         {/* Mobile right side */}
         <div className="md:hidden flex items-center gap-2">
           {/* Mobile language toggle */}
-          <div className="flex items-center rounded-full border border-[#E2E8F0] bg-white/80 p-0.5 gap-0.5" data-testid="toggle-language-mobile">
+          <div
+            className="flex items-center rounded-full border border-[#E2E8F0] bg-white/80 p-0.5 gap-0.5"
+            data-testid="toggle-language-mobile"
+          >
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all duration-200 ${
@@ -135,13 +155,14 @@ export function Navbar() {
               AR
             </button>
           </div>
+
           <button
-            className="text-[#0F172A] p-2"
+            className="p-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
             {mobileMenuOpen ? (
-              <X size={24} />
+              <X size={24} className="text-[#0F172A]" />
             ) : (
               <Menu size={24} className={isScrolled ? "text-[#0F172A]" : "text-white"} />
             )}
@@ -156,22 +177,24 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-lg md:hidden overflow-hidden"
           >
-            <div className="flex flex-col p-6 gap-4">
+            <div className="flex flex-col p-6 gap-1">
               {navLinks.map((link) => (
-                <a
+                <button
                   key={link.href}
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
-                  className="text-lg font-medium text-[#0F172A] py-2 border-b border-gray-50"
+                  onClick={() => scrollToSection(link.href, true)}
+                  className="text-left text-lg font-medium text-[#0F172A] py-3 border-b border-gray-50 hover:text-[#D4AF7F] transition-colors"
+                  data-testid={`link-mobile-nav-${link.href.replace("#", "")}`}
                 >
                   {link.name}
-                </a>
+                </button>
               ))}
               <Button
                 className="mt-4 bg-[#0F172A] text-[#D4AF7F] hover:bg-[#1E293B] w-full rounded-full"
-                onClick={(e) => scrollToSection(e as any, "#appointment")}
+                onClick={() => scrollToSection("#appointment", true)}
+                data-testid="button-mobile-appointment"
               >
                 {t.nav.book}
               </Button>
