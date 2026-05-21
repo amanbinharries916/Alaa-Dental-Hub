@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Calendar, Phone, Star, Shield, Smile, Cpu } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -10,14 +11,11 @@ const fadeUp = {
   }),
 };
 
-const badges = [
-  { icon: Star, label: "5.0 Rating" },
-  { icon: Shield, label: "Sterilized Environment" },
-  { icon: Smile, label: "Gentle Care" },
-  { icon: Cpu, label: "Modern Equipment" },
-];
+const badgeIcons = [Star, Shield, Smile, Cpu];
 
 export function Hero() {
+  const { t } = useLanguage();
+
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -50,50 +48,37 @@ export function Hero() {
       <div className="relative z-10 container mx-auto px-4 md:px-6 pt-32 pb-24 text-center">
         {/* Pre-headline tag */}
         <motion.div
-          custom={0}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+          custom={0} initial="hidden" animate="visible" variants={fadeUp}
           className="inline-flex items-center gap-2 rounded-full border border-[#D4AF7F]/30 bg-[#D4AF7F]/10 px-4 py-1.5 mb-8"
         >
           <span className="h-2 w-2 rounded-full bg-[#D4AF7F] animate-pulse" />
-          <span className="text-[#D4AF7F] text-sm font-medium tracking-wide">El Shorouk, Cairo — Now Accepting Patients</span>
+          <span className="text-[#D4AF7F] text-sm font-medium tracking-wide">{t.hero.badge}</span>
         </motion.div>
 
         {/* Headline */}
         <motion.h1
-          custom={1}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+          custom={1} initial="hidden" animate="visible" variants={fadeUp}
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight max-w-4xl mx-auto"
           style={{ fontFamily: "'Manrope', sans-serif" }}
         >
-          Premium Dental Care
+          {t.hero.h1a}
           <br />
-          <span className="text-[#D4AF7F]">Designed Around</span>
+          <span className="text-[#D4AF7F]">{t.hero.h1b}</span>
           <br />
-          Your Comfort.
+          {t.hero.h1c}
         </motion.h1>
 
         {/* Subheadline */}
         <motion.p
-          custom={2}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+          custom={2} initial="hidden" animate="visible" variants={fadeUp}
           className="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed"
         >
-          Experience gentle, advanced dentistry in a calm and welcoming
-          environment. Trusted by 87+ patients — locally and internationally.
+          {t.hero.sub}
         </motion.p>
 
         {/* CTAs */}
         <motion.div
-          custom={3}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+          custom={3} initial="hidden" animate="visible" variants={fadeUp}
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <button
@@ -102,7 +87,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full bg-[#D4AF7F] px-8 py-4 text-base font-bold text-[#0F172A] shadow-lg shadow-[#D4AF7F]/20 transition-all duration-300 hover:bg-[#c29b6b] hover:shadow-[#D4AF7F]/30 hover:shadow-xl hover:-translate-y-0.5"
           >
             <Calendar size={20} />
-            Book Appointment
+            {t.hero.cta1}
           </button>
           <a
             href="tel:+201225188853"
@@ -110,40 +95,34 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-[#D4AF7F]/50 px-8 py-4 text-base font-semibold text-[#D4AF7F] transition-all duration-300 hover:bg-[#D4AF7F]/10 hover:border-[#D4AF7F]"
           >
             <Phone size={20} />
-            Call Now
+            {t.hero.cta2}
           </a>
         </motion.div>
 
         {/* Trust badges */}
         <motion.div
-          custom={4}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+          custom={4} initial="hidden" animate="visible" variants={fadeUp}
           className="mt-12 flex flex-wrap items-center justify-center gap-3"
         >
-          {badges.map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300 backdrop-blur-sm"
-            >
-              <Icon size={14} className="text-[#D4AF7F]" />
-              {label}
-            </div>
-          ))}
+          {t.hero.badges.map((label, i) => {
+            const Icon = badgeIcons[i];
+            return (
+              <div key={i} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300 backdrop-blur-sm">
+                <Icon size={14} className="text-[#D4AF7F]" />
+                {label}
+              </div>
+            );
+          })}
         </motion.div>
 
         {/* Scroll indicator */}
         <motion.div
-          custom={5}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+          custom={5} initial="hidden" animate="visible" variants={fadeUp}
           className="mt-20 flex justify-center"
         >
           <div className="flex flex-col items-center gap-2 text-slate-500 text-xs">
             <div className="h-10 w-px rounded-full bg-gradient-to-b from-transparent via-[#D4AF7F]/40 to-transparent animate-pulse" />
-            <span className="tracking-widest uppercase text-[10px]">Scroll</span>
+            <span className="tracking-widest uppercase text-[10px]">{t.hero.scroll}</span>
           </div>
         </motion.div>
       </div>

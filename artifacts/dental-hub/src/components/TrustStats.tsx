@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-
-const stats = [
-  { value: 87, suffix: "+", label: "Happy Patients", sublabel: "Verified Reviews" },
-  { value: 5.0, suffix: "★", label: "Patient Rating", sublabel: "Average Score" },
-  { value: 100, suffix: "%", label: "Sterilization", sublabel: "Zero Compromise" },
-  { value: 10, suffix: "+", label: "Years Experience", sublabel: "Professional Care" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 function useCountUp(target: number, duration = 1800, start = false) {
   const [count, setCount] = useState(0);
@@ -56,7 +50,7 @@ function StatCard({ value, suffix, label, sublabel, delay }: {
       <div
         className="text-4xl md:text-5xl font-bold text-[#0F172A] mt-4 tabular-nums"
         style={{ fontFamily: "'Manrope', sans-serif" }}
-        data-testid={`stat-${label.toLowerCase().replace(/\s/g, "-")}`}
+        data-testid={`stat-value-${delay}`}
       >
         {display}
         <span className="text-[#D4AF7F]">{suffix}</span>
@@ -68,12 +62,20 @@ function StatCard({ value, suffix, label, sublabel, delay }: {
 }
 
 export function TrustStats() {
+  const { t } = useLanguage();
   return (
     <section id="trust" className="py-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {stats.map((stat, i) => (
-            <StatCard key={stat.label} {...stat} delay={i * 0.1} />
+          {t.trust.stats.map((stat, i) => (
+            <StatCard
+              key={i}
+              value={stat.value}
+              suffix={stat.suffix}
+              label={stat.label}
+              sublabel={stat.sub}
+              delay={i * 0.1}
+            />
           ))}
         </div>
       </div>

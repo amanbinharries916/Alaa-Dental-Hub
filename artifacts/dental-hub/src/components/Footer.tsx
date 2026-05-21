@@ -1,25 +1,14 @@
 import { motion } from "framer-motion";
 import { Facebook, Instagram, MessageCircle, Phone, MapPin, Clock } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const quickLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
-];
-
-const serviceLinks = [
-  "General Dentistry",
-  "Cosmetic Dentistry",
-  "Teeth Whitening",
-  "Root Canal Treatment",
-  "Smile Makeovers",
-  "Emergency Dental Care",
-];
+const quickLinkHrefs = ["#home", "#about", "#services", "#reviews", "#gallery", "#contact"];
 
 export function Footer() {
+  const { t } = useLanguage();
+  const f = t.footer;
+  const navLabels = [t.nav.home, t.nav.about, t.nav.services, t.nav.reviews, t.nav.gallery, t.nav.contact];
+
   const scrollTo = (href: string) => {
     const el = document.querySelector(href);
     if (el) {
@@ -35,7 +24,6 @@ export function Footer() {
       </div>
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        {/* Gold divider top */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-[#D4AF7F]/40 to-transparent mb-14" />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
@@ -47,42 +35,25 @@ export function Footer() {
               className="flex items-center gap-3 mb-5 group"
               data-testid="link-footer-logo"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D4AF7F] text-[#0F172A] font-bold text-lg"
-                style={{ fontFamily: "'Manrope', sans-serif" }}>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D4AF7F] text-[#0F172A] font-bold text-lg" style={{ fontFamily: "'Manrope', sans-serif" }}>
                 DH
               </div>
               <div>
-                <div className="font-bold text-white text-sm leading-tight" style={{ fontFamily: "'Manrope', sans-serif" }}>
-                  Dr. Karim Alaa
-                </div>
+                <div className="font-bold text-white text-sm leading-tight" style={{ fontFamily: "'Manrope', sans-serif" }}>Dr. Karim Alaa</div>
                 <div className="text-[#D4AF7F] text-xs">Dental Hub</div>
               </div>
             </a>
-            <p className="text-slate-400 text-sm leading-relaxed mb-6">
-              Premium dental care in El Shorouk, Cairo. Where comfort, precision, and exceptional patient care come together.
-            </p>
+            <p className="text-slate-400 text-sm leading-relaxed mb-6">{f.tagline}</p>
             <div className="flex items-center gap-3">
-              <a
-                href="https://wa.me/201225188853"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:border-[#D4AF7F] hover:text-[#D4AF7F] transition-all duration-200"
-                data-testid="link-footer-whatsapp"
-              >
+              <a href="https://wa.me/201225188853" target="_blank" rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:border-[#25D366] hover:text-[#25D366] transition-all duration-200"
+                data-testid="link-footer-whatsapp">
                 <MessageCircle size={16} />
               </a>
-              <a
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:border-[#D4AF7F] hover:text-[#D4AF7F] transition-all duration-200"
-                data-testid="link-footer-facebook"
-              >
+              <a href="#" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:border-[#D4AF7F] hover:text-[#D4AF7F] transition-all duration-200" data-testid="link-footer-facebook">
                 <Facebook size={16} />
               </a>
-              <a
-                href="#"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:border-[#D4AF7F] hover:text-[#D4AF7F] transition-all duration-200"
-                data-testid="link-footer-instagram"
-              >
+              <a href="#" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-400 hover:border-[#D4AF7F] hover:text-[#D4AF7F] transition-all duration-200" data-testid="link-footer-instagram">
                 <Instagram size={16} />
               </a>
             </div>
@@ -90,18 +61,17 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-bold text-white text-sm mb-5 tracking-wide uppercase"
-              style={{ fontFamily: "'Manrope', sans-serif" }}>
-              Quick Links
+            <h4 className="font-bold text-white text-sm mb-5 tracking-wide uppercase" style={{ fontFamily: "'Manrope', sans-serif" }}>
+              {f.quickLinks}
             </h4>
             <ul className="space-y-3">
-              {quickLinks.map(({ label, href }) => (
-                <li key={label}>
+              {navLabels.map((label, i) => (
+                <li key={i}>
                   <a
-                    href={href}
-                    onClick={(e) => { e.preventDefault(); scrollTo(href); }}
+                    href={quickLinkHrefs[i]}
+                    onClick={(e) => { e.preventDefault(); scrollTo(quickLinkHrefs[i]); }}
                     className="text-slate-400 text-sm hover:text-[#D4AF7F] transition-colors duration-200"
-                    data-testid={`link-footer-${label.toLowerCase()}`}
+                    data-testid={`link-footer-nav-${i}`}
                   >
                     {label}
                   </a>
@@ -112,12 +82,11 @@ export function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="font-bold text-white text-sm mb-5 tracking-wide uppercase"
-              style={{ fontFamily: "'Manrope', sans-serif" }}>
-              Our Services
+            <h4 className="font-bold text-white text-sm mb-5 tracking-wide uppercase" style={{ fontFamily: "'Manrope', sans-serif" }}>
+              {f.ourServices}
             </h4>
             <ul className="space-y-3">
-              {serviceLinks.map((s) => (
+              {f.serviceLinks.map((s) => (
                 <li key={s}>
                   <a
                     href="#services"
@@ -133,44 +102,32 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-bold text-white text-sm mb-5 tracking-wide uppercase"
-              style={{ fontFamily: "'Manrope', sans-serif" }}>
-              Contact Info
+            <h4 className="font-bold text-white text-sm mb-5 tracking-wide uppercase" style={{ fontFamily: "'Manrope', sans-serif" }}>
+              {f.contactInfo}
             </h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin size={15} className="text-[#D4AF7F] mt-0.5 shrink-0" />
-                <span className="text-slate-400 text-sm leading-relaxed">
-                  El Shorouk, Cairo Governorate, Egypt
-                </span>
+                <span className="text-slate-400 text-sm leading-relaxed">{f.address}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone size={15} className="text-[#D4AF7F] mt-0.5 shrink-0" />
-                <a
-                  href="tel:+201225188853"
-                  className="text-slate-400 text-sm hover:text-[#D4AF7F] transition-colors"
-                  data-testid="link-footer-phone"
-                >
+                <a href="tel:+201225188853" className="text-slate-400 text-sm hover:text-[#D4AF7F] transition-colors" data-testid="link-footer-phone">
                   +20 12 2518 8853
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Clock size={15} className="text-[#D4AF7F] mt-0.5 shrink-0" />
-                <span className="text-slate-400 text-sm">Daily from 10:00 AM</span>
+                <span className="text-slate-400 text-sm">{f.hours}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-[#D4AF7F]/30 to-transparent mb-8" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-slate-500 text-sm">
-            &copy; {new Date().getFullYear()} Dr. Karim Alaa Dental Hub. All rights reserved.
-          </p>
-          <p className="text-slate-600 text-xs">
-            Premium Dental Care With Comfort & Precision
-          </p>
+          <p className="text-slate-500 text-sm">{f.copyright}</p>
+          <p className="text-slate-600 text-xs">{f.slogan}</p>
         </div>
       </div>
     </footer>
