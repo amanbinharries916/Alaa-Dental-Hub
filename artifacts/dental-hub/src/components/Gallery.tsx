@@ -25,8 +25,8 @@ const images = [
     thumb: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=400&fit=crop&q=80",
   },
   {
-    src: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=1200&h=800&fit=crop&q=85",
-    thumb: "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&h=400&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&h=800&fit=crop&q=85",
+    thumb: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&h=400&fit=crop&q=80",
   },
 ];
 
