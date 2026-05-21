@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { Calendar, Phone, Star, Shield, Smile, Cpu } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 28 },
   visible: (i: number) => ({
     opacity: 1,

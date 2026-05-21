@@ -35,7 +35,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const t = translations[lang];
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t, dir: t.dir }}>
+    <LanguageContext.Provider value={{ lang, setLang, t: t as any, dir: t.dir as any }}>
       {children}
     </LanguageContext.Provider>
   );
