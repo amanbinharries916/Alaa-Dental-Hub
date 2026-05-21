@@ -9,8 +9,8 @@ const images = [
     thumb: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&h=900&fit=crop&q=80",
   },
   {
-    src: "https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1200&h=800&fit=crop&q=85",
-    thumb: "https://images.unsplash.com/photo-1629909615184-74f495363b67?w=800&h=400&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=1200&h=800&fit=crop&q=85",
+    thumb: "https://images.unsplash.com/photo-1571772996211-2f02c9727629?w=800&h=400&fit=crop&q=80",
   },
   {
     src: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=1200&h=800&fit=crop&q=85",
