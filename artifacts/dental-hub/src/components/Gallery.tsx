@@ -5,8 +5,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const images = [
   {
-    src: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&h=900&fit=crop&q=85",
-    thumb: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&h=900&fit=crop&q=80",
+    src: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1200&h=900&fit=crop&q=85",
+    thumb: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&h=900&fit=crop&q=80",
   },
   {
     src: "https://images.unsplash.com/photo-1629909615184-74f495363b67?w=1200&h=800&fit=crop&q=85",
